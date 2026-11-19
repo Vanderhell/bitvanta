@@ -1,0 +1,32 @@
+candidate_id,primitive_name,source_domain,source_family,package_path,headers,sources,test_sources,hardware_result_recorded,assignment_confidence,assignment_basis
+87,mask_first_run_u32,signal,filters_and_measurements,products/families/signal/filters_and_measurements/0087_mask_first_run_u32,1,1,1,true,high,explicit operation-name cross-domain review
+88,mask_longest_run_u32,bit,bit_operations_and_coding,products/families/bit/bit_operations_and_coding/0088_mask_longest_run_u32,1,1,1,true,medium,source domain bit
+146,xorshift16,bit,bit_operations_and_coding,products/families/bit/bit_operations_and_coding/0146_xorshift16,1,1,1,true,medium,source domain bit
+148,xorshift64,bit,bit_operations_and_coding,products/families/bit/bit_operations_and_coding/0148_xorshift64,1,1,1,true,medium,source domain bit
+149,xorshift_star32,bit,bit_operations_and_coding,products/families/bit/bit_operations_and_coding/0149_xorshift_star32,1,1,1,true,medium,source domain bit
+155,permute_xor_rotate_u32,bit,bit_operations_and_coding,products/families/bit/bit_operations_and_coding/0155_permute_xor_rotate_u32,1,1,1,true,medium,source domain bit
+158,bitreversal_index_u32,bit,bit_operations_and_coding,products/families/bit/bit_operations_and_coding/0158_bitreversal_index_u32,1,1,1,true,medium,source domain bit
+473,prbs7_step,bit,bit_operations_and_coding,products/families/bit/bit_operations_and_coding/0473_prbs7_step,1,1,1,true,medium,source domain bit
+474,prbs15_step,bit,bit_operations_and_coding,products/families/bit/bit_operations_and_coding/0474_prbs15_step,1,1,1,true,medium,source domain bit
+475,prbs31_step,bit,bit_operations_and_coding,products/families/bit/bit_operations_and_coding/0475_prbs31_step,1,1,1,true,medium,source domain bit
+629,permutation_parity_u32,bit,bit_operations_and_coding,products/families/bit/bit_operations_and_coding/0629_permutation_parity_u32,1,1,1,true,medium,source domain bit
+953,bitplane_extract_u32,bit,bit_operations_and_coding,products/families/bit/bit_operations_and_coding/0953_bitplane_extract_u32,1,1,1,true,medium,source domain bit
+954,bitplane_insert_u32,bit,bit_operations_and_coding,products/families/bit/bit_operations_and_coding/0954_bitplane_insert_u32,1,1,1,true,medium,source domain bit
+958,block_bitwidth_u32,bit,bit_operations_and_coding,products/families/bit/bit_operations_and_coding/0958_block_bitwidth_u32,1,1,1,true,medium,source domain bit
+1124,hamming_similarity_q,encoding,wire_and_binary,products/families/encoding/wire_and_binary/1124_hamming_similarity_q,1,1,1,false,high,explicit operation-name cross-domain review
+1159,pattern_bit_transition_u32,bit,bit_operations_and_coding,products/families/bit/bit_operations_and_coding/1159_pattern_bit_transition_u32,1,1,1,false,medium,source domain bit
+1685,bitset_find_first_zero_u32,signal,filters_and_measurements,products/families/signal/filters_and_measurements/1685_bitset_find_first_zero_u32,1,1,1,false,high,explicit operation-name cross-domain review
+1686,bitset_find_first_one_u32,signal,filters_and_measurements,products/families/signal/filters_and_measurements/1686_bitset_find_first_one_u32,1,1,1,false,high,explicit operation-name cross-domain review
+1830,compare_swap_u32,bit,bit_operations_and_coding,products/families/bit/bit_operations_and_coding/1830_compare_swap_u32,1,1,1,false,medium,source domain bit
+1931,distance_hamming_bytes_u32,geometry,vectors_shapes_and_intersections,products/families/geometry/vectors_shapes_and_intersections/1931_distance_hamming_bytes_u32,1,1,1,true,high,explicit operation-name cross-domain review
+1983,nibble_sum_u32,bit,bit_operations_and_coding,products/families/bit/bit_operations_and_coding/1983_nibble_sum_u32,1,1,1,false,medium,source domain bit
+1984,byte_sum_u32,bit,bit_operations_and_coding,products/families/bit/bit_operations_and_coding/1984_byte_sum_u32,1,1,1,false,medium,source domain bit
+1985,byte_xor_u32,bit,bit_operations_and_coding,products/families/bit/bit_operations_and_coding/1985_byte_xor_u32,1,1,1,false,medium,source domain bit
+2193,bitstuff_count_u32,bit,bit_operations_and_coding,products/families/bit/bit_operations_and_coding/2193_bitstuff_count_u32,1,1,1,false,medium,source domain bit
+2206,bitstuff_needed_u32,bit,bit_operations_and_coding,products/families/bit/bit_operations_and_coding/2206_bitstuff_needed_u32,1,1,1,false,medium,source domain bit
+2208,bitstuff_remove_count_u32,bit,bit_operations_and_coding,products/families/bit/bit_operations_and_coding/2208_bitstuff_remove_count_u32,1,1,1,false,medium,source domain bit
+2471,watchdog_task_missing_mask_u32,bit,bit_operations_and_coding,products/families/bit/bit_operations_and_coding/2471_watchdog_task_missing_mask_u32,1,1,0,false,medium,source domain bit
+3263,cdc_gray_pointer_encode_u32,geometry,vectors_shapes_and_intersections,products/families/geometry/vectors_shapes_and_intersections/3263_cdc_gray_pointer_encode_u32,1,1,1,false,high,explicit operation-name cross-domain review
+3264,cdc_gray_pointer_decode_u32,geometry,vectors_shapes_and_intersections,products/families/geometry/vectors_shapes_and_intersections/3264_cdc_gray_pointer_decode_u32,1,1,1,false,high,explicit operation-name cross-domain review
+4292,bit_insert_u64,bit,bit_operations_and_coding,products/families/bit/bit_operations_and_coding/4292_bit_insert_u64,1,1,0,false,medium,source domain bit
+4379,approx_table_bytes_u32,bit,bit_operations_and_coding,products/families/bit/bit_operations_and_coding/4379_approx_table_bytes_u32,0,0,0,false,medium,source domain bit
