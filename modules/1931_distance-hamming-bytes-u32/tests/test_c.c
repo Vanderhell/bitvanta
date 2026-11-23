@@ -17,7 +17,7 @@ int main(void) {
     uint8_t x[64],y[64];
     for(a=0u;a<256u;++a) for(b=0u;b<256u;++b) {
         uint8_t p=(uint8_t)a,q=(uint8_t)b; uint32_t got=99u;
-        assert(pc_distance_hamming_bytes_u32(&p,&q,1u,&got)); assert(got==(a!=b));
+        assert(pc_distance_hamming_bytes_u32(&p,&q,1u,&got)); assert(got==(uint32_t)(a!=b));
     }
     /* Exhaust all pairs of sequences of lengths 0..4 over {0,1,255}. */
     for(n=0u;n<=4u;++n) {
