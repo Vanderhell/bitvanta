@@ -1,8 +1,7 @@
-<p align="center"><img src="assets/banner.svg" alt="Bitvanta — Bit fields, bitsets, permutations, parity and coding"></p>
+<p align="center"><img src="assets/banner.svg" alt="Bitvanta"></p>
 
 # Bitvanta
 
-**Bit fields, bitsets, permutations, parity and coding.**
 
 > **Status: imported for review; not release-ready.** Candidate assignment and current verification are provisional; see [Audit](docs/AUDIT.md).
 
