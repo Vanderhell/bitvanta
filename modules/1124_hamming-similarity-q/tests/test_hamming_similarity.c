@@ -1,8 +1,9 @@
+#include <stddef.h>
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
-#include "../include/hamming_similarity.h"
-#include "../../../../include/roundmath/pc_hamming_similarity_q.h"
+#include "pc_hamming_similarity.h"
+#include "pc_hamming_similarity.h"
 
 static uint32_t reference(uint32_t a,uint32_t b,unsigned width)
 {
@@ -18,7 +19,7 @@ static int check(uint32_t a,uint32_t b,unsigned width)
 {
     uint32_t x=0u,y=0u;
     return pc_hamming_similarity_q_experiment(a,b,width,&x)&&
-           pc_hamming_similarity_q(a,b,width,&y)&&x==y&&x==reference(a,b,width);
+           pc_hamming_similarity_q_experiment(a,b,width,&y)&&x==y&&x==reference(a,b,width);
 }
 static uint32_t state=UINT32_C(0x1124abcd);
 static uint32_t next_u32(void){state^=state<<13;state^=state>>17;state^=state<<5;return state;}

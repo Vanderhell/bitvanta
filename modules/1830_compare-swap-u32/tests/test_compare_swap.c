@@ -1,5 +1,6 @@
 #include "compare_swap_u32.h"
 #include <assert.h>
+#include <stddef.h>
 #include <stdint.h>
 
 static uint32_t state=UINT32_C(0x1830beef);

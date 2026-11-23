@@ -17,6 +17,7 @@ int main(void)
         CHECK(pc_bitset_find_first_one_u32(word, &got) == valid);
         CHECK(!valid ? got == 77u : got == expected);
     }
+    got = 77u;
     CHECK(!pc_bitset_find_first_one_u32(0u, &got) && got == 77u);
     CHECK(!pc_bitset_find_first_one_u32(UINT32_MAX, 0));
     uint32_t state = UINT32_C(0xA5A5F00D);
