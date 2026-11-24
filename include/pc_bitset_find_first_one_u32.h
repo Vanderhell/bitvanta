@@ -1,7 +1,7 @@
-#ifndef RM_BITSET_FIND_FIRST_ONE_U32_H
-#define RM_BITSET_FIND_FIRST_ONE_U32_H
-#include <stdbool.h>
-#include <stdint.h>
-/* Find least-indexed set bit. False for null output or zero word. */
-bool pc_bitset_find_first_one_u32(uint32_t word, uint32_t *index);
-#endif
+#ifndef BITVANTA_COMPAT_PC_BITSET_FIND_FIRST_ONE_U32_H
+#define BITVANTA_COMPAT_PC_BITSET_FIND_FIRST_ONE_U32_H
+
+#include <bitvanta/bitset_find_first_one_u32.h>
+#define pc_bitset_find_first_one_u32 bitvanta_bitset_find_first_one_u32
+
+#endif /* BITVANTA_COMPAT_PC_BITSET_FIND_FIRST_ONE_U32_H */

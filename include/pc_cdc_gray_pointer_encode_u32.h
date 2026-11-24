@@ -1,11 +1,7 @@
-#ifndef RM_CDC_GRAY_POINTER_ENCODE_U32_H
-#define RM_CDC_GRAY_POINTER_ENCODE_U32_H
+#ifndef BITVANTA_COMPAT_PC_CDC_GRAY_POINTER_ENCODE_U32_H
+#define BITVANTA_COMPAT_PC_CDC_GRAY_POINTER_ENCODE_U32_H
 
-#include <stdint.h>
+#include <bitvanta/cdc_gray_pointer_encode_u32.h>
+#define pc_cdc_gray_pointer_encode_u32 bitvanta_cdc_gray_pointer_encode_u32
 
-/* Encode a uint32 binary pointer as reflected Gray code. This transform alone
- * does not perform clock-domain synchronization or make arbitrary sequences
- * lossless; successive source pointer values must differ by +/-1. */
-uint32_t pc_cdc_gray_pointer_encode_u32(uint32_t binary_pointer);
-
-#endif
+#endif /* BITVANTA_COMPAT_PC_CDC_GRAY_POINTER_ENCODE_U32_H */

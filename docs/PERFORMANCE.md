@@ -1,10 +1,15 @@
-# Bitvanta Performance and memory
+# Performance and memory
 
-## Measured project-level evidence
+No current-revision per-function cycle measurements are available.
 
-- ESP32-S3 project marker: `BITVANTA_ALL26_PASS`; project test firmware binary: 324208 bytes.
-- Static RAM reported by the toolchain: 22232 bytes for the `WHOLE_SKETCH` scope; this includes the test sketch/runtime and is not an isolated library footprint.
-- Per-API cycles and median/minimum/maximum timings: NOT MEASURED.
-- Isolated library flash, isolated static RAM and measured stack high-water: NOT MEASURED.
+| Metric | Result |
+| --- | --- |
+| ESP32-S3 CPU cycles per API | NOT MEASURED |
+| Isolated library flash | NOT MEASURED |
+| Isolated static RAM | NOT MEASURED |
+| Stack usage | NOT MEASURED |
 
-Whole-test-firmware size must not be presented as library-only size. No per-operation timing or memory guarantee is claimed.
+Historical project-suite firmware size and whole-program RAM figures are not
+reported as library footprint. No timing, memory, or worst-case execution
+guarantee is made. The functions are fixed-width integer operations; exact
+execution cost depends on the target compiler and processor.

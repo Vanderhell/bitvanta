@@ -1,8 +1,7 @@
-#ifndef RM_BITSTUFF_REMOVE_COUNT_U32_H
-#define RM_BITSTUFF_REMOVE_COUNT_U32_H
-#include <stdbool.h>
-#include <stddef.h>
-#include <stdint.h>
-bool pc_bitstuff_remove_count_u32(const uint8_t *data, size_t bit_length,
-                                   uint32_t *removed_count);
-#endif
+#ifndef BITVANTA_COMPAT_PC_BITSTUFF_REMOVE_COUNT_U32_H
+#define BITVANTA_COMPAT_PC_BITSTUFF_REMOVE_COUNT_U32_H
+
+#include <bitvanta/bitstuff_remove_count_u32.h>
+#define pc_bitstuff_remove_count_u32 bitvanta_bitstuff_remove_count_u32
+
+#endif /* BITVANTA_COMPAT_PC_BITSTUFF_REMOVE_COUNT_U32_H */

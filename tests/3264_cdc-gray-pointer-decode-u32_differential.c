@@ -1,5 +1,5 @@
 #include <stdint.h>
-#include "pc_cdc_gray_pointer_decode_u32.h"
+#include <bitvanta/cdc_gray_pointer_decode_u32.h>
 
 static uint32_t reference_decode(uint32_t gray)
 {
@@ -42,14 +42,14 @@ int main(void)
     uint32_t checks = 0u;
 
     for (gray = 0u; gray < UINT32_C(65536); ++gray) {
-        uint32_t binary = pc_cdc_gray_pointer_decode_u32(gray);
+        uint32_t binary = bitvanta_cdc_gray_pointer_decode_u32(gray);
         if (binary != reference_decode(gray)) return 1;
         if (reference_encode(binary) != gray) return 2;
         ++checks;
     }
     for (gray = 0u; gray < UINT32_C(1000000); ++gray) {
         uint32_t value = next_random(&random_state);
-        uint32_t binary = pc_cdc_gray_pointer_decode_u32(value);
+        uint32_t binary = bitvanta_cdc_gray_pointer_decode_u32(value);
         if (binary != reference_decode(value)) return 3;
         if (reference_encode(binary) != value) return 4;
         ++checks;

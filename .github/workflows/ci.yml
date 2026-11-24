@@ -33,13 +33,28 @@ jobs:
           flags=""
           if [ "$compiler" = gcc-asan ]; then compiler=gcc; flags="-fsanitize=address -fno-omit-frame-pointer"; fi
           if [ "$compiler" = gcc-ubsan ]; then compiler=gcc; flags="-fsanitize=undefined -fno-sanitize-recover=all"; fi
-          cmake -S . -B build -DCMAKE_C_COMPILER="$compiler" -DCMAKE_BUILD_TYPE="${{ matrix.configuration }}" -DSTRICT_WARNINGS=ON -DBUILD_TESTING=ON -DCMAKE_C_FLAGS="$flags" -DCMAKE_EXE_LINKER_FLAGS="$flags"
+          cmake -S . -B build -DCMAKE_C_COMPILER="$compiler" -DCMAKE_BUILD_TYPE="${{ matrix.configuration }}" -DBITVANTA_STRICT_WARNINGS=ON -DBITVANTA_BUILD_TESTS=ON -DBITVANTA_BUILD_MODULE_SOURCE_CHECKS=ON -DBITVANTA_BUILD_ARCHIVED_MODULE_TESTS=ON -DCMAKE_C_FLAGS="$flags" -DCMAKE_EXE_LINKER_FLAGS="$flags"
       - name: Configure (MSVC)
         if: runner.os == 'Windows'
-        run: cmake -S . -B build -DSTRICT_WARNINGS=ON -DBUILD_TESTING=ON
+        run: cmake -S . -B build -DBITVANTA_STRICT_WARNINGS=ON -DBITVANTA_BUILD_TESTS=ON -DBITVANTA_BUILD_MODULE_SOURCE_CHECKS=ON -DBITVANTA_BUILD_ARCHIVED_MODULE_TESTS=ON
       - name: Build
         run: cmake --build build --config ${{ matrix.configuration }} --parallel 2
       - name: Compile preserved module implementations
         run: cmake --build build --config ${{ matrix.configuration }} --target bitvanta_module_sources --parallel 2
       - name: Run tests
         run: ctest --test-dir build -C ${{ matrix.configuration }} --output-on-failure
+
+  installed-consumer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and install library without tests
+        run: |
+          cmake -S . -B build -DBITVANTA_BUILD_TESTS=OFF -DBITVANTA_BUILD_MODULE_SOURCE_CHECKS=OFF -DBITVANTA_BUILD_ARCHIVED_MODULE_TESTS=OFF
+          cmake --build build --parallel 2
+          cmake --install build --prefix "$GITHUB_WORKSPACE/build/install-stage"
+      - name: Configure and run external find_package consumer
+        run: |
+          cmake -S tests/package_consumer -B build/package-consumer -DCMAKE_PREFIX_PATH="$GITHUB_WORKSPACE/build/install-stage"
+          cmake --build build/package-consumer --parallel 2
+          ctest --test-dir build/package-consumer --output-on-failure

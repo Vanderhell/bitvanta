@@ -1,6 +1,7 @@
-#ifndef RM_XORSHIFT64_H
-#define RM_XORSHIFT64_H
-#include <stdint.h>
-/* One xorshift64 (13,7,17) transition; zero is a fixed point. */
-uint64_t pc_xorshift64(uint64_t state);
-#endif
+#ifndef BITVANTA_COMPAT_PC_XORSHIFT64_H
+#define BITVANTA_COMPAT_PC_XORSHIFT64_H
+
+#include <bitvanta/xorshift64.h>
+#define pc_xorshift64 bitvanta_xorshift64
+
+#endif /* BITVANTA_COMPAT_PC_XORSHIFT64_H */

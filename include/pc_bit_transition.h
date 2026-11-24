@@ -1,5 +1,7 @@
-#ifndef RM_PATTERN_BIT_TRANSITION_EXPERIMENT_H
-#define RM_PATTERN_BIT_TRANSITION_EXPERIMENT_H
-#include <stdint.h>
-uint8_t pc_pattern_bit_transition_experiment(uint32_t pattern);
-#endif
+#ifndef BITVANTA_COMPAT_PC_BIT_TRANSITION_H
+#define BITVANTA_COMPAT_PC_BIT_TRANSITION_H
+
+#include <bitvanta/bit_transition.h>
+#define pc_pattern_bit_transition_experiment bitvanta_pattern_bit_transition_experiment
+
+#endif /* BITVANTA_COMPAT_PC_BIT_TRANSITION_H */

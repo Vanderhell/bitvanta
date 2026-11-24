@@ -1,32 +1,66 @@
-<p align="center"><img src="assets/banner.svg" alt="Bitvanta"></p>
-
 # Bitvanta
 
+Bitvanta is a portable C99 library for fixed-width bit manipulation, binary
+coding, sequence transforms, and compact embedded data operations. Functions
+use caller-owned data and state; the library has no required heap or OS
+dependency.
 
-> **Status: imported for review; not release-ready.** Candidate assignment and current verification are provisional; see [Audit](docs/AUDIT.md).
+## Capabilities
 
-## At a glance
+- Bit fields, masks, bit planes, bit widths, and bitset queries
+- Gray-code pointers, permutations, parity, and byte summaries
+- Bit stuffing and Hamming-distance utilities
+- PRBS and xorshift state transitions
+- Watchdog task-mask calculations
 
-- Public callable names inventoried: **30** ([API reference](docs/API_REFERENCE.md)).
-- Candidate packages: **31** (`catalog/modules.csv`). Candidate count is not public API count.
-- Root CTest source files: **26**; direct-call inventory **26 root / 28 module-test / 2 not located**.
-- C99 static library with public headers under `include/`.
-- License: Apache-2.0; copyright notice: Vanderhell.
+The library exports 30 callable functions in headers under `include/bitvanta/`.
+See the [API reference](docs/API_REFERENCE.md) for the public declarations.
 
-## Build and test
+## Quick start
 
-```sh
-cmake -S . -B build -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
-cmake --build build --config Debug
-ctest --test-dir build -C Debug --output-on-failure
+```c
+#include <stdint.h>
+#include <bitvanta/bit_insert_u64.h>
+
+int main(void)
+{
+    uint64_t result;
+    if (!bitvanta_bit_insert_u64(UINT64_C(0xFFFF), 4u, 7u, 3u, &result)) {
+        return 1;
+    }
+    return result == UINT64_C(0xFF3F) ? 0 : 2;
+}
 ```
 
-See [API reference](docs/API_REFERENCE.md), [Testing](docs/TESTING.md), [Family guide](docs/FAMILY_GUIDE.md), [Architecture and integration](docs/ARCHITECTURE.md), [Performance](docs/PERFORMANCE.md), and [Audit](docs/AUDIT.md).
+## Build and integrate
 
-## Embedded validation
+Standalone CMake build and tests:
 
-Historical COM36 ESP32-S3 project-suite marker `BITVANTA_ALL26_PASS` covered 26 compiled root test programs on 2026-11-19. This is historical suite evidence, not current hardware verification and not individual hardware evidence for every API. Current status: **HW NOT VERIFIED** (COM36 was not present in the 2026-11-23 inventory). Per-API cycles and isolated library flash/RAM/stack measurements are **NOT MEASURED**.
+```sh
+cmake -S . -B build -DBITVANTA_BUILD_TESTS=ON -DBITVANTA_STRICT_WARNINGS=ON
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+```
+
+As a subdirectory, link `Bitvanta::Bitvanta`. Installed packages provide
+`find_package(Bitvanta CONFIG REQUIRED)`. Direct integration can compile the
+needed `src/*.c` unit and add `include/` to the header search path.
+
+## Validation status
+
+- GCC 16.1.0, strict C99: Debug 87/87 and Release 87/87 CTest entries passed
+  on the current source revision.
+- Installed `find_package()` consumer: 1/1 passed with GCC Release.
+- The maintained direct-test inventory calls all 30 public functions; this
+  call inventory is not a substitute for complete semantic or oracle review.
+- Clang, MSVC, ASan, UBSan, and remote Actions for the current revision:
+  NOT RUN.
+- ESP32-S3 for this revision: **HW NOT VERIFIED**. Per-function cycles and
+  isolated flash, static RAM, and stack use: NOT MEASURED.
+
+See [testing](docs/TESTING.md), [performance](docs/PERFORMANCE.md), and
+[architecture](docs/ARCHITECTURE.md) for the verification scope and limits.
 
 ## License
 
-Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

@@ -1,34 +1,47 @@
-# Bitvanta Testing
+# Testing
 
-## Reproduce the strict C99 host checks
+## Reproduce
 
 ```sh
-cmake -S . -B build -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
-cmake --build build --config Debug
-ctest --test-dir build -C Debug --output-on-failure
-cmake -S . -B build-release -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Release
+cmake -S . -B build-debug -DBITVANTA_BUILD_TESTS=ON -DBITVANTA_STRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
+cmake --build build-debug --config Debug
+ctest --test-dir build-debug -C Debug --output-on-failure
+cmake -S . -B build-release -DBITVANTA_BUILD_TESTS=ON -DBITVANTA_STRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Release
 cmake --build build-release --config Release
 ctest --test-dir build-release -C Release --output-on-failure
 ```
 
-## Recorded host results (2026-11-23)
+## Current source revision results
 
-- GCC 16.1.0 Debug/Release: PASS (54 / 54 CTest entries).
-- Clang 22.1.8 Debug/Release: PASS (54 / 54 CTest entries).
-- MSVC Debug/Release: PASS / PASS (local project run plus private Actions for projects with remotes).
-- GCC 13.3.0 ASan/UBSan: PASS / PASS on the current source revision (Ubuntu 24.04 via WSL locally or private Actions).
-- Root CTest C source files: 26.
-- Direct-call inventory: 26/30 names occur in root CTest source files; 28 have a direct call in preserved module test sources; 2 have no located direct call.
+Recorded for the namespaced source revision before commit:
 
-The call inventory is syntactic evidence, not a review of test assertions, oracle independence, or semantic completeness. CMake currently enables compatible module test sources by default; project test status is reported separately and must be checked before treating any source call as validated. Release checks remain active through `-UNDEBUG` (GCC/Clang) or `/UNDEBUG` (MSVC) on test targets.
+- GCC 16.1.0, strict C99, Debug: 87/87 CTest entries PASS.
+- GCC 16.1.0, strict C99, Release: 87/87 CTest entries PASS.
+- GCC Release installed package consumer using `find_package`: 1/1 PASS.
+- Thirty public headers compile individually as C99; combined public headers
+  compile as C++98.
+- The maintained test-source call inventory directly references 30/30 public
+  functions. This is syntactic coverage evidence; it does not establish that
+  each contract has complete boundary, oracle, or property coverage.
+- Preserved module test snapshots are included in the 87 CTest entries.
 
-## ESP32-S3 evidence
+Clang, MSVC, ASan, UBSan, and GitHub Actions for this exact source revision:
+NOT RUN. Earlier runs against other revisions are not substituted for these.
 
-- Current hardware status: `HW NOT VERIFIED`; COM36 was not present in the current device inventory on 2026-11-23. No device was modified.
-- Individual per-API hardware checks, cycle counts and isolated memory measurements: NOT RUN.
-- Any project marker below is historical project-suite evidence from 2026-11-19, not current hardware verification.
+Test checks do not rely on `assert()` being enabled: CMake undefines `NDEBUG`
+for test targets. The strict warning option applies to library and test
+targets.
 
-- Device: COM36, ESP32-S3 revision 0.2, configured at 240 MHz with 16 MB flash and 8 MB PSRAM.
-- Project marker: `BITVANTA_ALL26_PASS` — 26 compiled root-test programs reported PASS.
-- This run exercises project test programs; it does not report a separately identified hardware test for every public API.
-- Archived tests outside the root CTest wiring are not covered by this result.
+## Hardware
+
+Current namespaced revision: **HW NOT VERIFIED**. No per-function hardware
+result or cycle measurement is recorded. Prior project-level hardware evidence
+does not identify all current public API calls and is not treated as current
+revision validation.
+
+## Scope limitations
+
+The direct-call inventory is not code coverage, a proof of correctness, or a
+claim of exhaustive input testing. Review each API's header and implementation
+for its exact parameter and failure contract before relying on behavior not
+explicitly documented there.

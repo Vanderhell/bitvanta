@@ -1,0 +1,32 @@
+#include <bitvanta/bit_insert_u64.h>
+#include <bitvanta/bit_transition.h>
+#include <bitvanta/bitplane_extract_u32.h>
+#include <bitvanta/bitplane_insert_u32.h>
+#include <bitvanta/bitreversal_index_u32.h>
+#include <bitvanta/bitset_find_first_one_u32.h>
+#include <bitvanta/bitset_find_first_zero_u32.h>
+#include <bitvanta/bitstuff_count_u32.h>
+#include <bitvanta/bitstuff_needed_u32.h>
+#include <bitvanta/bitstuff_remove_count_u32.h>
+#include <bitvanta/block_bitwidth_u32.h>
+#include <bitvanta/byte_sum_u32.h>
+#include <bitvanta/byte_xor_u32.h>
+#include <bitvanta/cdc_gray_pointer_decode_u32.h>
+#include <bitvanta/cdc_gray_pointer_encode_u32.h>
+#include <bitvanta/compare_swap_u32.h>
+#include <bitvanta/distance_hamming_bytes_u32.h>
+#include <bitvanta/hamming_similarity.h>
+#include <bitvanta/mask_first_run_u32.h>
+#include <bitvanta/mask_longest_run_u32.h>
+#include <bitvanta/nibble_sum_u32.h>
+#include <bitvanta/permutation_parity_u32.h>
+#include <bitvanta/permute_xor_rotate_u32.h>
+#include <bitvanta/prbs15_step.h>
+#include <bitvanta/prbs31_step.h>
+#include <bitvanta/prbs7_step.h>
+#include <bitvanta/watchdog_task_missing_mask_u32.h>
+#include <bitvanta/xorshift16.h>
+#include <bitvanta/xorshift64.h>
+#include <bitvanta/xorshift_star32.h>
+
+int main() { return 0; }

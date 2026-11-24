@@ -1,20 +1,28 @@
-# Bitvanta Architecture and integration
+# Architecture and integration
 
-## Project layout
+## Layout
 
-- `include/`: public C headers.
-- `src/`: staged implementation files linked by the static target.
-- `modules/`: preserved candidate packages and provenance, including source tests and historical hardware records when present.
-- `tests/`: tests registered by the root CMake configuration.
-- `catalog/modules.csv`: source-candidate mapping and artifact evidence.
+- `include/bitvanta/`: namespaced public headers.
+- `src/`: production implementation units, listed explicitly in CMake.
+- `include/`: top-level compatibility wrappers for the earlier symbol set.
+- `tests/`: maintained tests and C/C++ header checks.
+- `tests/legacy_compat/`: test-only compatibility headers; not installed.
+- `modules/`: preserved source and test material used by optional validation
+  configurations; not part of the installed public include tree.
 
-## CMake integration
+## CMake use
 
 ```cmake
 add_subdirectory(path/to/bitvanta)
-target_link_libraries(your_target PRIVATE bitvanta)
+target_link_libraries(app PRIVATE Bitvanta::Bitvanta)
 ```
 
-For selected-file integration, compile the corresponding `src/*.c` file(s) and add `include/` to the include path. Verify all transitive project dependencies and strict C99 compatibility for the selected subset; imported sources may still need dependency review.
+Installed consumers can use `find_package(Bitvanta CONFIG REQUIRED)` and link
+`Bitvanta::Bitvanta`. Tests and optional module checks are controlled with
+library-specific `BITVANTA_*` options and are disabled by default when used as
+a dependency.
 
-No operating-system service is required by the root library target. Check each selected primitive's implementation for allocation and stack requirements before embedded use.
+For direct source integration, compile only the required `src/*.c` units and
+add `include/` to the include path. Public headers are self-contained and
+support C++ linkage. No operating-system or heap service is required by the
+library target.

@@ -1,16 +1,37 @@
-# Bitvanta Family Guide
+# Functional guide
 
-Project focus: Bit fields, bitsets, permutations, parity and coding.
+Bitvanta's 30 public functions form these practical groups:
 
-The family labels reflect source-catalog metadata. Similar names or family labels do not imply equivalent contracts. Read the public header, implementation, and test evidence for the selected primitive.
+## Bit fields and bitsets
 
-## Catalog families
+Bit insertion, bit-plane extraction/insertion, width queries, run masks,
+first-bit searches, and compare/swap operations support compact flags and
+packed records. See the corresponding `bit_*`, `bitplane_*`, `block_*`,
+`mask_*`, `bitset_*`, and `compare_swap_*` headers.
 
-- `bit_operations_and_coding`: 24 candidate package(s).
-- `filters_and_measurements`: 3 candidate package(s).
-- `vectors_shapes_and_intersections`: 3 candidate package(s).
-- `wire_and_binary`: 1 candidate package(s).
+## Binary transforms and coding
 
-## Readiness
+Bit reversal, Gray-pointer conversion, permutation/parity, Hamming distance
+and similarity, transition patterns, and bit stuffing support encoding and
+data inspection. See `bitreversal_*`, `cdc_gray_pointer_*`,
+`permutation_*`, `distance_hamming_*`, `hamming_*`, `bit_transition.h`, and
+`bitstuff_*`.
 
-This tree is an import and review workspace rather than a validated release. See `docs/AUDIT.md` and `docs/TESTING.md` for direct-test gaps and verification limits.
+## Word summaries
+
+Byte sum, byte XOR, and nibble sum provide small fixed-width summaries. These
+are not cryptographic integrity primitives.
+
+## Pseudorandom state transitions
+
+The PRBS and xorshift functions advance caller-supplied state. They do not
+provide cryptographic security. See `prbs*` and `xorshift*` headers.
+
+## Watchdog masks
+
+`watchdog_task_missing_mask_u32.h` computes a missing-task mask according to
+the parameters documented by its public header.
+
+Function names above are file stems; use the `bitvanta_` prefixed callable
+names in the public headers. Header contracts are authoritative for exact
+input ranges and failure behavior.

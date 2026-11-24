@@ -1,5 +1,5 @@
 #include <stdint.h>
-#include "pc_cdc_gray_pointer_encode_u32.h"
+#include <bitvanta/cdc_gray_pointer_encode_u32.h>
 
 static uint32_t reference_gray(uint32_t value)
 {
@@ -42,19 +42,19 @@ int main(void)
     uint32_t checks = 0u;
 
     for (i = 0u; i < UINT32_C(65536); ++i) {
-        uint32_t encoded = pc_cdc_gray_pointer_encode_u32(i);
+        uint32_t encoded = bitvanta_cdc_gray_pointer_encode_u32(i);
         uint32_t next = (i + 1u) & UINT32_C(0xffff);
         if (encoded != reference_gray(i)) return 1;
-        if (popcount(encoded ^ pc_cdc_gray_pointer_encode_u32(next)) != 1u) return 2;
+        if (popcount(encoded ^ bitvanta_cdc_gray_pointer_encode_u32(next)) != 1u) return 2;
         ++checks;
     }
-    if (pc_cdc_gray_pointer_encode_u32(UINT32_MAX) != reference_gray(UINT32_MAX)) return 3;
-    if (popcount(pc_cdc_gray_pointer_encode_u32(UINT32_MAX) ^
-                 pc_cdc_gray_pointer_encode_u32(0u)) != 1u) return 4;
+    if (bitvanta_cdc_gray_pointer_encode_u32(UINT32_MAX) != reference_gray(UINT32_MAX)) return 3;
+    if (popcount(bitvanta_cdc_gray_pointer_encode_u32(UINT32_MAX) ^
+                 bitvanta_cdc_gray_pointer_encode_u32(0u)) != 1u) return 4;
 
     for (i = 0u; i < UINT32_C(1000000); ++i) {
         uint32_t value = next_random(&random_state);
-        if (pc_cdc_gray_pointer_encode_u32(value) != reference_gray(value)) return 5;
+        if (bitvanta_cdc_gray_pointer_encode_u32(value) != reference_gray(value)) return 5;
         ++checks;
     }
     return checks == UINT32_C(1065536) ? 0 : 6;

@@ -1,10 +1,7 @@
-#ifndef RM_CDC_GRAY_POINTER_DECODE_U32_H
-#define RM_CDC_GRAY_POINTER_DECODE_U32_H
+#ifndef BITVANTA_COMPAT_PC_CDC_GRAY_POINTER_DECODE_U32_H
+#define BITVANTA_COMPAT_PC_CDC_GRAY_POINTER_DECODE_U32_H
 
-#include <stdint.h>
+#include <bitvanta/cdc_gray_pointer_decode_u32.h>
+#define pc_cdc_gray_pointer_decode_u32 bitvanta_cdc_gray_pointer_decode_u32
 
-/* Decode a uint32 reflected Gray value to binary. This does not perform CDC
- * synchronization or validate how the Gray value was produced. */
-uint32_t pc_cdc_gray_pointer_decode_u32(uint32_t gray_pointer);
-
-#endif
+#endif /* BITVANTA_COMPAT_PC_CDC_GRAY_POINTER_DECODE_U32_H */

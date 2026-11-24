@@ -1,4 +1,4 @@
-#include "pc_distance_hamming_bytes_u32.h"
+#include <bitvanta/distance_hamming_bytes_u32.h>
 #include <assert.h>
 #include <stdint.h>
 #include <stddef.h>
@@ -8,8 +8,8 @@ static uint32_t oracle(const uint8_t *a,const uint8_t *b,uint32_t n) {
     uint32_t i,count=0u; for(i=0u;i<n;++i) count+=(a[i]!=b[i]); return count;
 }
 static void check(const uint8_t *a,const uint8_t *b,uint32_t n) {
-    uint32_t got=UINT32_MAX,reverse=UINT32_MAX; assert(pc_distance_hamming_bytes_u32(a,b,n,&got));
-    assert(pc_distance_hamming_bytes_u32(b,a,n,&reverse));
+    uint32_t got=UINT32_MAX,reverse=UINT32_MAX; assert(bitvanta_distance_hamming_bytes_u32(a,b,n,&got));
+    assert(bitvanta_distance_hamming_bytes_u32(b,a,n,&reverse));
     assert(got==oracle(a,b,n)); assert(got==reverse); assert(got<=n);
 }
 int main(void) {
@@ -17,7 +17,7 @@ int main(void) {
     uint8_t x[64],y[64];
     for(a=0u;a<256u;++a) for(b=0u;b<256u;++b) {
         uint8_t p=(uint8_t)a,q=(uint8_t)b; uint32_t got=99u;
-        assert(pc_distance_hamming_bytes_u32(&p,&q,1u,&got)); assert(got==(uint32_t)(a!=b));
+        assert(bitvanta_distance_hamming_bytes_u32(&p,&q,1u,&got)); assert(got==(uint32_t)(a!=b));
     }
     /* Exhaust all pairs of sequences of lengths 0..4 over {0,1,255}. */
     for(n=0u;n<=4u;++n) {
@@ -31,9 +31,9 @@ int main(void) {
     for(trial=0u;trial<100000u;++trial) {
         n=next(&seed)%65u; for(i=0u;i<n;++i){x[i]=(uint8_t)next(&seed);y[i]=(uint8_t)next(&seed);} check(x,y,n);
     }
-    code=77u; assert(pc_distance_hamming_bytes_u32(0,0,0u,&code)&&code==0u);
-    code=77u; assert(!pc_distance_hamming_bytes_u32(0,y,1u,&code)&&code==77u);
-    assert(!pc_distance_hamming_bytes_u32(x,y,1u,0));
+    code=77u; assert(bitvanta_distance_hamming_bytes_u32(0,0,0u,&code)&&code==0u);
+    code=77u; assert(!bitvanta_distance_hamming_bytes_u32(0,y,1u,&code)&&code==77u);
+    assert(!bitvanta_distance_hamming_bytes_u32(x,y,1u,0));
     for(j=0u;j<64u;++j)x[j]=y[j]=(uint8_t)j;
     check(x,y,64u);
     return 0;

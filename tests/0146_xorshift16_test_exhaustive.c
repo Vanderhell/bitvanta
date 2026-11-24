@@ -1,4 +1,4 @@
-#include "pc_xorshift16.h"
+#include <bitvanta/xorshift16.h>
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -7,11 +7,11 @@ static uint16_t oracle(uint16_t s){s=(uint16_t)(s^((uint32_t)s<<7u));s=(uint16_t
 int main(void)
 {
     bool seen[65536]={false};
-    for(uint32_t value=0u;value<65536u;++value)CHECK(pc_xorshift16((uint16_t)value)==oracle((uint16_t)value));
+    for(uint32_t value=0u;value<65536u;++value)CHECK(bitvanta_xorshift16((uint16_t)value)==oracle((uint16_t)value));
     uint16_t state=1u;
-    for(unsigned i=0u;i<65535u;++i){CHECK(state!=0u&&!seen[state]);seen[state]=true;state=pc_xorshift16(state);}
+    for(unsigned i=0u;i<65535u;++i){CHECK(state!=0u&&!seen[state]);seen[state]=true;state=bitvanta_xorshift16(state);}
     CHECK(state==1u);
     for(unsigned value=1u;value<65536u;++value)CHECK(seen[value]);
-    CHECK(pc_xorshift16(0u)==0u);
+    CHECK(bitvanta_xorshift16(0u)==0u);
     return 0;
 }

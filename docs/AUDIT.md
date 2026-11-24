@@ -1,17 +1,32 @@
-# Bitvanta Audit register
+# Audit register
 
-## Scope and current evidence
+## Scope
 
-- Project scope: Bit fields, bitsets, permutations, parity and coding.
-- Implemented public declarations inventoried from `include/` and matched to `src/`: 30.
-- Candidate package assignments: 31; assignments are provisional and do not establish API equivalence.
-- Root CTest C sources: 26.
-- Direct-call scan: 26 root-test source, 28 preserved module-test source, 2 without a located direct call.
-- Overall readiness: imported for review; not release-ready.
+- Public callable functions: 30, inventoried from the installed headers under
+  `include/bitvanta/` and matched to the production source list.
+- Direct test references: 30/30 in maintained test sources.
+- Current host evidence: GCC 16.1.0 strict C99 Debug and Release, each 87/87
+  CTest entries passed; installed-package consumer 1/1 passed.
 
-## Remaining audit work
+## Findings
 
-- Manually review test assertions, independent references, and boundary/error behavior for every API; a direct-call scan does not prove meaningful coverage.
-- Add direct tests for the 2 implemented APIs with no located root or preserved module-test call.
-- Add and execute an individually identifiable hardware check for every API before claiming per-primitive ESP32-S3 coverage.
-- Measure per-API performance, isolated library flash/RAM, and stack use before making performance or footprint claims.
+The namespace and build integration changes preserve the existing production
+function bodies; the changes rename public identifiers and reorganize headers
+and source files. No production algorithm defect was reproduced during this
+productization pass. This is not a full independent mathematical audit of all
+30 operations.
+
+Four APIs that lacked located direct calls in the maintained test inventory
+now have dedicated tests in `tests/bitvanta_missing_apis.c`, including
+deterministic reference comparisons and failure-path checks where applicable.
+
+## Outstanding verification
+
+- Full per-API contract/oracle review: PARTIAL.
+- Clang and MSVC Debug/Release for current revision: NOT RUN locally.
+- ASan and UBSan for current revision: NOT RUN locally.
+- Remote CI for current revision: pending.
+- ESP32-S3 validation and performance/memory measurement: HW NOT VERIFIED /
+  NOT MEASURED.
+
+Readiness: PARTIAL; do not treat this record as a release approval.
