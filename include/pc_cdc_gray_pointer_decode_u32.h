@@ -1,7 +1,0 @@
-#ifndef BITVANTA_COMPAT_PC_CDC_GRAY_POINTER_DECODE_U32_H
-#define BITVANTA_COMPAT_PC_CDC_GRAY_POINTER_DECODE_U32_H
-
-#include <bitvanta/cdc_gray_pointer_decode_u32.h>
-#define pc_cdc_gray_pointer_decode_u32 bitvanta_cdc_gray_pointer_decode_u32
-
-#endif /* BITVANTA_COMPAT_PC_CDC_GRAY_POINTER_DECODE_U32_H */

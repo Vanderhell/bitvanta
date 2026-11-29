@@ -13,24 +13,21 @@ ctest --test-dir build-release -C Release --output-on-failure
 
 ## Current source revision results
 
-Recorded for the namespaced source revision before commit:
+- GCC 16.1.0 strict C99 Debug: 86/86 CTest entries PASS.
+- GCC 16.1.0 strict C99 Release: 86/86 CTest entries PASS.
+- Thirty namespaced public headers compile individually as C99; the combined
+  set compiles as C++98.
+- The maintained test-source inventory directly references all 30 public
+  functions. This is syntactic coverage, not complete contract or oracle
+  coverage.
+- Preserved module test snapshots are included in the 86 CTest entries.
+- Clang, MSVC, ASan, UBSan, installed-package consumer and remote GitHub Actions
+  for this post-wrapper-removal revision: NOT RUN.
 
-- GCC 16.1.0, strict C99, Debug: 87/87 CTest entries PASS.
-- GCC 16.1.0, strict C99, Release: 87/87 CTest entries PASS.
-- GCC Release installed package consumer using `find_package`: 1/1 PASS.
-- Thirty public headers compile individually as C99; combined public headers
-  compile as C++98.
-- The maintained test-source call inventory directly references 30/30 public
-  functions. This is syntactic coverage evidence; it does not establish that
-  each contract has complete boundary, oracle, or property coverage.
-- Preserved module test snapshots are included in the 87 CTest entries.
-
-Clang, MSVC, ASan, UBSan, and GitHub Actions for this exact source revision:
-NOT RUN. Earlier runs against other revisions are not substituted for these.
-
-Test checks do not rely on `assert()` being enabled: CMake undefines `NDEBUG`
-for test targets. The strict warning option applies to library and test
-targets.
+Checks remain active in Release; CMake undefines `NDEBUG` for test targets.
+The pre-release `pc_*` and `compare_swap_u32.h` alias-only headers and the
+compatibility smoke test were removed. The supported API is the 30 namespaced
+functions under `include/bitvanta/`.
 
 ## Hardware
 
@@ -45,3 +42,5 @@ The direct-call inventory is not code coverage, a proof of correctness, or a
 claim of exhaustive input testing. Review each API's header and implementation
 for its exact parameter and failure contract before relying on behavior not
 explicitly documented there.
+
+The pre-release top-level `pc_*` and `compare_swap_u32.h` alias-only wrappers and their smoke test were removed. The 30 primary namespaced API headers and tests remain; the GCC Debug/Release matrix above runs on this resulting source revision.

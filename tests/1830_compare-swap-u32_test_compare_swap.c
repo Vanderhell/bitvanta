@@ -1,4 +1,4 @@
-#include "compare_swap_u32.h"
+#include <bitvanta/compare_swap_u32.h>
 #include <assert.h>
 #include <stdint.h>
 #include <stddef.h>

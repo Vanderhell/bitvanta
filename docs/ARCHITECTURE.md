@@ -4,7 +4,7 @@
 
 - `include/bitvanta/`: namespaced public headers.
 - `src/`: production implementation units, listed explicitly in CMake.
-- `include/`: top-level compatibility wrappers for the earlier symbol set.
+- The installed include tree contains only namespaced public headers; pre-release alias-only wrappers were removed.
 - `tests/`: maintained tests and C/C++ header checks.
 - `tests/legacy_compat/`: test-only compatibility headers; not installed.
 - `modules/`: preserved source and test material used by optional validation

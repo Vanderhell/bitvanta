@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(Bitvanta VERSION 0.1.0 LANGUAGES C)
+project(Bitvanta VERSION 0.2.0 LANGUAGES C)
 
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
@@ -66,8 +66,6 @@ install(TARGETS bitvanta EXPORT BitvantaTargets
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
     INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 install(DIRECTORY include/bitvanta/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/bitvanta)
-file(GLOB BITVANTA_PUBLIC_HEADERS CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/include/*.h")
-install(FILES ${BITVANTA_PUBLIC_HEADERS} DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 install(EXPORT BitvantaTargets FILE BitvantaTargets.cmake NAMESPACE Bitvanta::
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/Bitvanta)
 configure_package_config_file(cmake/BitvantaConfig.cmake.in

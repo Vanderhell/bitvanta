@@ -5,8 +5,7 @@
 - Public callable functions: 30, inventoried from the installed headers under
   `include/bitvanta/` and matched to the production source list.
 - Direct test references: 30/30 in maintained test sources.
-- Current host evidence: GCC 16.1.0 strict C99 Debug and Release, each 87/87
-  CTest entries passed; installed-package consumer 1/1 passed.
+- Current post-wrapper-removal host evidence: GCC 16.1.0 strict C99 Debug and Release, each 86/86 CTest entries passed. Current installed-package consumer: NOT RUN.
 
 ## Findings
 
@@ -23,9 +22,9 @@ deterministic reference comparisons and failure-path checks where applicable.
 ## Outstanding verification
 
 - Full per-API contract/oracle review: PARTIAL.
-- Clang and MSVC Debug/Release for current revision: NOT RUN locally.
-- ASan and UBSan for current revision: NOT RUN locally.
-- Remote CI for current revision: pending.
+- Clang and MSVC Debug/Release for current post-removal revision: NOT RUN locally.
+- ASan and UBSan for current post-removal revision: NOT RUN locally.
+- Remote CI for current post-removal revision: NOT RUN. (Changes have not yet been committed or pushed.)
 - ESP32-S3 validation and performance/memory measurement: HW NOT VERIFIED /
   NOT MEASURED.
 

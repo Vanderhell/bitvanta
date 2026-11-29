@@ -48,12 +48,12 @@ needed `src/*.c` unit and add `include/` to the header search path.
 
 ## Validation status
 
-- GCC 16.1.0, strict C99: Debug 87/87 and Release 87/87 CTest entries passed
-  on the current source revision.
-- Installed `find_package()` consumer: 1/1 passed with GCC Release.
+- GCC 16.1.0, strict C99: Debug 86/86 and Release 86/86 CTest entries passed
+  on the current post-wrapper-removal revision.
+- Installed `find_package()` consumer: prior revision only; current revision NOT RUN.
 - The maintained direct-test inventory calls all 30 public functions; this
   call inventory is not a substitute for complete semantic or oracle review.
-- Clang, MSVC, ASan, UBSan, and remote Actions for the current revision:
+- Clang, MSVC, ASan, UBSan, and remote Actions for the current post-removal revision:
   NOT RUN.
 - ESP32-S3 for this revision: **HW NOT VERIFIED**. Per-function cycles and
   isolated flash, static RAM, and stack use: NOT MEASURED.
