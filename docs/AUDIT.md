@@ -24,7 +24,7 @@ deterministic reference comparisons and failure-path checks where applicable.
 - Full per-API contract/oracle review: PARTIAL.
 - Clang and MSVC Debug/Release for current post-removal revision: NOT RUN locally.
 - ASan and UBSan for current post-removal revision: NOT RUN locally.
-- Remote CI for current post-removal revision: NOT RUN. (Changes have not yet been committed or pushed.)
+- Remote CI: exact post-removal commit `69573b595d23ba2ae82e59f124fa6716af5342bd`, run [46312444981](https://github.com/Vanderhell/bitvanta/actions/runs/46312444981); all 9 jobs failed before steps and were blocked by GitHub account billing/spending-limit status. Remote tests are NOT RUN.
 - ESP32-S3 validation and performance/memory measurement: HW NOT VERIFIED /
   NOT MEASURED.
 

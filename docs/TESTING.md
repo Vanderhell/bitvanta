@@ -21,8 +21,11 @@ ctest --test-dir build-release -C Release --output-on-failure
   functions. This is syntactic coverage, not complete contract or oracle
   coverage.
 - Preserved module test snapshots are included in the 86 CTest entries.
-- Clang, MSVC, ASan, UBSan, installed-package consumer and remote GitHub Actions
-  for this post-wrapper-removal revision: NOT RUN.
+- Clang, MSVC, ASan, UBSan and current installed-package consumer: NOT RUN. Exact
+  pre-documentation commit `69573b595d23ba2ae82e59f124fa6716af5342bd` Actions run
+  [46312444981](https://github.com/Vanderhell/bitvanta/actions/runs/46312444981):
+  9/9 jobs failed before steps because of GitHub account billing/spending limit;
+  remote tests did not execute.
 
 Checks remain active in Release; CMake undefines `NDEBUG` for test targets.
 The pre-release `pc_*` and `compare_swap_u32.h` alias-only headers and the
