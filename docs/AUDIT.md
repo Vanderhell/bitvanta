@@ -1,11 +1,16 @@
 # Audit register
 
+The original 31 module snapshots (118 files) are preserved in
+`tests/oracle/legacy_modules/` and archived internally in PrimitiveCore. CMake's
+optional module-source and archived-test paths use the test-only location. No
+production implementation changed during the relocation.
+
 ## Scope
 
 - Public callable functions: 30, inventoried from the installed headers under
   `include/bitvanta/` and matched to the production source list.
 - Direct test references: 30/30 in maintained test sources.
-- Current post-wrapper-removal host evidence: GCC 16.1.0 strict C99 Debug and Release, each 86/86 CTest entries passed. Current installed-package consumer: NOT RUN.
+- Post-relocation host evidence: GCC 16.1.0, Clang 22.1.8 Windows GNU, and MSVC 19.42.34444 strict Debug/Release each pass 86/86 CTest entries. Current installed-package consumer: NOT RUN.
 
 ## Findings
 
@@ -22,9 +27,8 @@ deterministic reference comparisons and failure-path checks where applicable.
 ## Outstanding verification
 
 - Full per-API contract/oracle review: PARTIAL.
-- Clang and MSVC Debug/Release for current post-removal revision: NOT RUN locally.
-- ASan and UBSan for current post-removal revision: NOT RUN locally.
-- Remote CI: exact post-removal commit `69573b595d23ba2ae82e59f124fa6716af5342bd`, run [46312444981](https://github.com/Vanderhell/bitvanta/actions/runs/46312444981); all 9 jobs failed before steps and were blocked by GitHub account billing/spending-limit status. Remote tests are NOT RUN.
+- ASan and UBSan on the post-relocation revision: NOT RUN locally.
+- Remote CI on the post-relocation revision: final run status recorded below after push; earlier run [46312444981](https://github.com/Vanderhell/bitvanta/actions/runs/46312444981) predates the module relocation and was blocked before steps by account billing/spending-limit status.
 - ESP32-S3 validation and performance/memory measurement: HW NOT VERIFIED /
   NOT MEASURED.
 

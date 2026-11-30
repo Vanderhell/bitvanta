@@ -7,8 +7,8 @@
 - The installed include tree contains only namespaced public headers; pre-release alias-only wrappers were removed.
 - `tests/`: maintained tests and C/C++ header checks.
 - `tests/legacy_compat/`: test-only compatibility headers; not installed.
-- `modules/`: preserved source and test material used by optional validation
-  configurations; not part of the installed public include tree.
+- `tests/oracle/legacy_modules/`: preserved source and test snapshots used by
+  optional validation configurations; not part of production or installation.
 
 ## CMake use
 
