@@ -1,7 +1,7 @@
 # Audit register
 
 The original 31 module snapshots (118 files) are preserved in
-`tests/oracle/legacy_modules/` and archived internally in PrimitiveCore. CMake's
+`tests/oracle/legacy_modules/`. CMake's
 optional module-source and archived-test paths use the test-only location. No
 production implementation changed during the relocation.
 
