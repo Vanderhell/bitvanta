@@ -10,7 +10,7 @@ production implementation changed during the relocation.
 - Public callable functions: 30, inventoried from the installed headers under
   `include/bitvanta/` and matched to the production source list.
 - Direct test references: 30/30 in maintained test sources.
-- Post-relocation host evidence: GCC 16.1.0, Clang 22.1.8 Windows GNU, and MSVC 19.42.34444 strict Debug/Release each pass 86/86 CTest entries. Current installed-package consumer: NOT RUN.
+- Post-relocation host evidence: GCC 16.1.0, Clang 22.1.8 Windows GNU, and MSVC 19.42.34444 strict Debug/Release previously passed 86/86 CTest entries. The current GCC 16.1.0 Debug/Release revision passes 87/87 after adding the bit-insert/watchdog differential test. That new test has not been run with Clang or MSVC. Current installed-package consumer: NOT RUN.
 
 ## Findings
 
@@ -20,9 +20,12 @@ and source files. No production algorithm defect was reproduced during this
 productization pass. This is not a full independent mathematical audit of all
 30 operations.
 
-Four APIs that lacked located direct calls in the maintained test inventory
-now have dedicated tests in `tests/bitvanta_missing_apis.c`, including
-deterministic reference comparisons and failure-path checks where applicable.
+Six APIs that lacked located direct calls in the earlier maintained-test scan
+now have direct tests: four in `tests/bitvanta_missing_apis.c`, plus
+`bitvanta_bit_insert_u64` and `bitvanta_watchdog_task_missing_mask_u32` in
+`tests/bit_insert_watchdog_differential.c`. The new test uses independent
+per-bit references, covers all 2,080 legal bit ranges, and runs 100,000 seeded
+cases for each API. This does not establish exhaustive whole-domain coverage.
 
 ## Outstanding verification
 

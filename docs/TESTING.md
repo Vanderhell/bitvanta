@@ -13,21 +13,22 @@ ctest --test-dir build-release -C Release --output-on-failure
 
 ## Current source revision results
 
-- GCC 16.1.0 strict C99 Debug: 86/86 CTest entries PASS.
-- GCC 16.1.0 strict C99 Release: 86/86 CTest entries PASS.
+- GCC 16.1.0 strict C99 Debug: 87/87 CTest entries PASS (includes the
+  bit-insert/watchdog differential test).
+- GCC 16.1.0 strict C99 Release: 87/87 CTest entries PASS (includes the
+  bit-insert/watchdog differential test).
 - Thirty namespaced public headers compile individually as C99; the combined
   set compiles as C++98.
 - The maintained test-source inventory directly references all 30 public
   functions. This is syntactic coverage, not complete contract or oracle
   coverage.
-- Preserved module test snapshots are included in the 86 CTest entries.
+- Preserved module test snapshots are included in the 87 CTest entries.
 - The 31 original module snapshots (118 files) reside under
   `tests/oracle/legacy_modules/`; optional module checks read from this
   test-only tree and do not install archived modules into the library.
-- Clang 22.1.8 Windows GNU, strict C99 Debug/Release: 86/86 CTest entries PASS
-  in each configuration.
-- MSVC 19.42.34444 Debug/Release: 86/86 CTest entries PASS in each
-  configuration.
+- Clang 22.1.8 Windows GNU and MSVC 19.42.34444 Debug/Release: 86/86 PASS
+  on the previous test revision; the new differential test has not yet been
+  run with those toolchains.
 - The optional `bitvanta_module_sources` object target builds with MSVC.
 - ASan, UBSan, and current installed-package consumer: NOT RUN. Remote Actions
   for the final commit are recorded in `docs/AUDIT.md`.

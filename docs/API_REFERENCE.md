@@ -7,7 +7,7 @@ This reference lists all 30 callable public declarations in `include/bitvanta/`.
 - Header: [`bit_insert_u64.h`](../include/bitvanta/bit_insert_u64.h)
 - Purpose: Replace inclusive range [first_bit,last_bit] with right-aligned field. Reject invalid bounds, null output, or an oversized field atomically.
 - Declaration: `bool bitvanta_bit_insert_u64(uint64_t value, uint8_t first_bit, uint8_t last_bit, uint64_t field, uint64_t *result);`
-- Test status: directly referenced by maintained test sources; this inventory does not imply exhaustive semantic coverage.
+- Test status: `tests/bit_insert_watchdog_differential.c` directly tests this API using a per-bit reference, all 2,080 valid ranges, invalid-width/output-preservation cases, and 100,000 fixed-seed inputs. This is not exhaustive over all 64-bit values.
 - Hardware and per-API performance: NOT VERIFIED / NOT MEASURED.
 
 ## `bitvanta_pattern_bit_transition_experiment`
@@ -215,7 +215,7 @@ This reference lists all 30 callable public declarations in `include/bitvanta/`.
 - Header: [`watchdog_task_missing_mask_u32.h`](../include/bitvanta/watchdog_task_missing_mask_u32.h)
 - Purpose: Return required task bits that are absent from alive_mask.
 - Declaration: `uint32_t bitvanta_watchdog_task_missing_mask_u32(uint32_t required_mask, uint32_t alive_mask);`
-- Test status: directly referenced by maintained test sources; this inventory does not imply exhaustive semantic coverage.
+- Test status: `tests/bit_insert_watchdog_differential.c` directly tests this API against a per-bit reference over boundary masks and 100,000 fixed-seed input pairs.
 - Hardware and per-API performance: NOT VERIFIED / NOT MEASURED.
 
 ## `bitvanta_xorshift16`
