@@ -5,6 +5,7 @@
 ### Breaking changes
 
 - Removed the pre-release `pc_*` source-compatibility headers. The namespaced `bitvanta_*` API remains the supported interface. No tagged release exists in the local repository.
+- Finalized five validated bit-transition, Hamming-similarity, and PRBS step API names; behavior and representation are unchanged. No tagged release exists in the local repository.
 
 ### Validation
 

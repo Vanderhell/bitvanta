@@ -11,7 +11,7 @@ static unsigned popcount32(uint32_t x)
     return (unsigned)(x&UINT32_C(0x3F));
 }
 
-bool bitvanta_hamming_similarity_q_experiment(uint32_t a,uint32_t b,unsigned bit_count,uint32_t *similarity_q16)
+bool bitvanta_hamming_similarity_q(uint32_t a,uint32_t b,unsigned bit_count,uint32_t *similarity_q16)
 {
     uint32_t mask,mismatches,numerator,quotient,remainder;
     unsigned different;

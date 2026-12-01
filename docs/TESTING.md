@@ -13,6 +13,11 @@ ctest --test-dir build-release -C Release --output-on-failure
 
 ## Current source revision results
 
+The maintained API names for bit transition, Hamming similarity, and the
+PRBS7/15/31 steps no longer carry research-state labels. Preserved oracle
+sources keep their original names; CMake applies a private compatibility
+mapping when it builds archived snapshot tests.
+
 - GCC 16.1.0 strict C99 Debug: 87/87 CTest entries PASS (includes the
   bit-insert/watchdog differential test).
 - GCC 16.1.0 strict C99 Release: 87/87 CTest entries PASS (includes the
@@ -26,9 +31,8 @@ ctest --test-dir build-release -C Release --output-on-failure
 - The 31 original module snapshots (118 files) reside under
   `tests/oracle/legacy_modules/`; optional module checks read from this
   test-only tree and do not install archived modules into the library.
-- Clang 22.1.8 Windows GNU and MSVC 19.42.34444 Debug/Release: 86/86 PASS
-  on the previous test revision; the new differential test has not yet been
-  run with those toolchains.
+- Clang 22.1.7 MSYS2 Windows GNU strict Debug/Release: 87/87 PASS each.
+- MSVC 19.42.34444 strict Debug/Release: 87/87 PASS each.
 - The optional `bitvanta_module_sources` object target builds with MSVC.
 - ASan, UBSan, and current installed-package consumer: NOT RUN. Remote Actions
   for the final commit are recorded in `docs/AUDIT.md`.

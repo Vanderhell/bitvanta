@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 
-uint8_t bitvanta_pattern_bit_transition_experiment(uint32_t pattern);
+uint8_t bitvanta_pattern_bit_transition(uint32_t pattern);
 
 #ifdef __cplusplus
 }

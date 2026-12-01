@@ -89,12 +89,12 @@ int main(void)
     CHECK(output64 == UINT64_C(0xA5A5A5A5A5A5A5A5));
     CHECK(!bitvanta_bit_insert_u64(0u, 0u, 63u, UINT64_MAX, NULL));
 
-    CHECK(bitvanta_hamming_similarity_q_experiment(0u, 0u, 32u, &output32));
+    CHECK(bitvanta_hamming_similarity_q(0u, 0u, 32u, &output32));
     CHECK(output32 == UINT32_C(65536));
     output32 = UINT32_C(0xA5A55A5A);
-    CHECK(!bitvanta_hamming_similarity_q_experiment(0u, 0u, 0u, &output32));
+    CHECK(!bitvanta_hamming_similarity_q(0u, 0u, 0u, &output32));
     CHECK(output32 == UINT32_C(0xA5A55A5A));
-    CHECK(!bitvanta_hamming_similarity_q_experiment(0u, 0u, 33u, &output32));
+    CHECK(!bitvanta_hamming_similarity_q(0u, 0u, 33u, &output32));
     CHECK(output32 == UINT32_C(0xA5A55A5A));
     CHECK(bitvanta_watchdog_task_missing_mask_u32(UINT32_MAX, 0u) == UINT32_MAX);
     CHECK(bitvanta_watchdog_task_missing_mask_u32(0u, UINT32_MAX) == 0u);
@@ -119,9 +119,9 @@ int main(void)
 
         CHECK(bitvanta_bit_insert_u64(value, first, last, field, &output64));
         CHECK(output64 == reference_bit_insert(value, first, last, field));
-        CHECK(bitvanta_hamming_similarity_q_experiment(a, b, bit_count, &output32));
+        CHECK(bitvanta_hamming_similarity_q(a, b, bit_count, &output32));
         CHECK(output32 == expected);
-        CHECK(bitvanta_pattern_bit_transition_experiment(value >> 32u) ==
+        CHECK(bitvanta_pattern_bit_transition((uint32_t)(value >> 32u)) ==
               reference_transitions((uint32_t)(value >> 32u)));
         CHECK(bitvanta_watchdog_task_missing_mask_u32(required, alive) ==
               (required & ~alive));

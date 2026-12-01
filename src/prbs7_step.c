@@ -1,7 +1,7 @@
 #include <bitvanta/prbs7_step.h>
 #include <stddef.h>
 
-bool bitvanta_experiment_prbs7_step(uint8_t *state, uint8_t *output_bit)
+bool bitvanta_prbs7_step(uint8_t *state, uint8_t *output_bit)
 {
     uint8_t current, feedback;
     if (state == NULL || output_bit == NULL || state == output_bit) return false;

@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-bool bitvanta_hamming_similarity_q_experiment(uint32_t a,uint32_t b,unsigned bit_count,uint32_t *similarity_q16);
+bool bitvanta_hamming_similarity_q(uint32_t a,uint32_t b,unsigned bit_count,uint32_t *similarity_q16);
 
 #ifdef __cplusplus
 }

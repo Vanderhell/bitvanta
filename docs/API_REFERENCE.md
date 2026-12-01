@@ -10,12 +10,13 @@ This reference lists all 30 callable public declarations in `include/bitvanta/`.
 - Test status: `tests/bit_insert_watchdog_differential.c` directly tests this API using a per-bit reference, all 2,080 valid ranges, invalid-width/output-preservation cases, and 100,000 fixed-seed inputs. This is not exhaustive over all 64-bit values.
 - Hardware and per-API performance: NOT VERIFIED / NOT MEASURED.
 
-## `bitvanta_pattern_bit_transition_experiment`
+## `bitvanta_pattern_bit_transition`
 
 - Header: [`bit_transition.h`](../include/bitvanta/bit_transition.h)
-- Purpose: See the public declaration and implementation for parameter and failure semantics.
-- Declaration: `uint8_t bitvanta_pattern_bit_transition_experiment(uint32_t pattern);`
-- Test status: directly referenced by maintained test sources; this inventory does not imply exhaustive semantic coverage.
+- Purpose: Count adjacent transitions between bit positions 0..30; bit 31 is not compared cyclically with bit 0.
+- Declaration: `uint8_t bitvanta_pattern_bit_transition(uint32_t pattern);`
+- Result range: 0..31; no invalid input or failure case.
+- Test status: 100,000 fixed-seed uint32 patterns are checked against an independent adjacent-bit reference, plus boundary patterns.
 - Hardware and per-API performance: NOT VERIFIED / NOT MEASURED.
 
 ## `bitvanta_bitplane_extract_u32`
@@ -138,12 +139,15 @@ This reference lists all 30 callable public declarations in `include/bitvanta/`.
 - Test status: directly referenced by maintained test sources; this inventory does not imply exhaustive semantic coverage.
 - Hardware and per-API performance: NOT VERIFIED / NOT MEASURED.
 
-## `bitvanta_hamming_similarity_q_experiment`
+## `bitvanta_hamming_similarity_q`
 
 - Header: [`hamming_similarity.h`](../include/bitvanta/hamming_similarity.h)
-- Purpose: See the public declaration and implementation for parameter and failure semantics.
-- Declaration: `bool bitvanta_hamming_similarity_q_experiment(uint32_t a,uint32_t b,unsigned bit_count,uint32_t *similarity_q16);`
-- Test status: directly referenced by maintained test sources; this inventory does not imply exhaustive semantic coverage.
+- Purpose: Return the fraction of matching low-order bits as Q16.16.
+- Declaration: `bool bitvanta_hamming_similarity_q(uint32_t a,uint32_t b,unsigned bit_count,uint32_t *similarity_q16);`
+- Valid `bit_count`: 1..32. Bits above the selected low-order range are ignored.
+- Rounding: nearest-even for the exact ratio `(bit_count - popcount((a ^ b) & mask)) * 65536 / bit_count`.
+- Failure: null output or invalid `bit_count` returns false and preserves the output.
+- Test status: explicit invalid/boundary checks and 100,000 fixed-seed cases against an independent popcount/ratio reference.
 - Hardware and per-API performance: NOT VERIFIED / NOT MEASURED.
 
 ## `bitvanta_mask_first_run_u32`
@@ -186,28 +190,28 @@ This reference lists all 30 callable public declarations in `include/bitvanta/`.
 - Test status: directly referenced by maintained test sources; this inventory does not imply exhaustive semantic coverage.
 - Hardware and per-API performance: NOT VERIFIED / NOT MEASURED.
 
-## `bitvanta_experiment_prbs15_step`
+## `bitvanta_prbs15_step`
 
 - Header: [`prbs15_step.h`](../include/bitvanta/prbs15_step.h)
 - Purpose: PRBS15 Fibonacci LFSR x^15+x^14+1; output old state bit 14, shift left. State must be nonzero and fit 15 bits; writable objects must not overlap.
-- Declaration: `bool bitvanta_experiment_prbs15_step(uint16_t *state, uint8_t *output_bit);`
-- Test status: directly referenced by maintained test sources; this inventory does not imply exhaustive semantic coverage.
+- Declaration: `bool bitvanta_prbs15_step(uint16_t *state, uint8_t *output_bit);`
+- Test status: direct sequence/period test performs 1,000,000 steps and verifies the 32767-state period.
 - Hardware and per-API performance: NOT VERIFIED / NOT MEASURED.
 
-## `bitvanta_experiment_prbs31_step`
+## `bitvanta_prbs31_step`
 
 - Header: [`prbs31_step.h`](../include/bitvanta/prbs31_step.h)
 - Purpose: PRBS31 Fibonacci LFSR x^31+x^28+1; output old state bit 30, shift left. State must be nonzero and fit 31 bits; writable objects must not overlap.
-- Declaration: `bool bitvanta_experiment_prbs31_step(uint32_t *state, uint8_t *output_bit);`
-- Test status: directly referenced by maintained test sources; this inventory does not imply exhaustive semantic coverage.
+- Declaration: `bool bitvanta_prbs31_step(uint32_t *state, uint8_t *output_bit);`
+- Test status: direct sequence test performs 1,000,000 steps and checks invalid zero-state preservation.
 - Hardware and per-API performance: NOT VERIFIED / NOT MEASURED.
 
-## `bitvanta_experiment_prbs7_step`
+## `bitvanta_prbs7_step`
 
 - Header: [`prbs7_step.h`](../include/bitvanta/prbs7_step.h)
 - Purpose: PRBS7 Fibonacci LFSR x^7+x^6+1; output old state bit 6, shift left. State must be nonzero and fit 7 bits; invalid calls preserve both bytes.
-- Declaration: `bool bitvanta_experiment_prbs7_step(uint8_t *state, uint8_t *output_bit);`
-- Test status: directly referenced by maintained test sources; this inventory does not imply exhaustive semantic coverage.
+- Declaration: `bool bitvanta_prbs7_step(uint8_t *state, uint8_t *output_bit);`
+- Test status: direct sequence/period test performs 1,000,000 steps and verifies the 127-state period.
 - Hardware and per-API performance: NOT VERIFIED / NOT MEASURED.
 
 ## `bitvanta_watchdog_task_missing_mask_u32`

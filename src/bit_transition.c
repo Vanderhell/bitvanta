@@ -1,6 +1,6 @@
 #include <bitvanta/bit_transition.h>
 #include <stdint.h>
-uint8_t bitvanta_pattern_bit_transition_experiment(uint32_t pattern)
+uint8_t bitvanta_pattern_bit_transition(uint32_t pattern)
 {
     uint32_t x=(pattern^(pattern>>1u))&UINT32_C(0x7fffffff);
     x-= (x>>1u)&UINT32_C(0x55555555);

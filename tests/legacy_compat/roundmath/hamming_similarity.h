@@ -2,6 +2,6 @@
 #define BITVANTA_LEGACY_ROUNDMATH_HAMMING_SIMILARITY_H
 
 #include <bitvanta/hamming_similarity.h>
-#define pc_hamming_similarity_q_experiment bitvanta_hamming_similarity_q_experiment
+#define pc_hamming_similarity_q_experiment bitvanta_hamming_similarity_q
 
 #endif /* BITVANTA_LEGACY_ROUNDMATH_HAMMING_SIMILARITY_H */

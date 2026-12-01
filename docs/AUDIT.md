@@ -10,7 +10,7 @@ production implementation changed during the relocation.
 - Public callable functions: 30, inventoried from the installed headers under
   `include/bitvanta/` and matched to the production source list.
 - Direct test references: 30/30 in maintained test sources.
-- Post-relocation host evidence: GCC 16.1.0, Clang 22.1.8 Windows GNU, and MSVC 19.42.34444 strict Debug/Release previously passed 86/86 CTest entries. The current GCC 16.1.0 Debug/Release revision passes 87/87 after adding the bit-insert/watchdog differential test. That new test has not been run with Clang or MSVC. Current installed-package consumer: NOT RUN.
+- Current source revision after final API naming: GCC 16.1.0, Clang 22.1.7 MSYS2 Windows GNU, and MSVC 19.42.34444 strict Debug/Release each pass 87/87 CTest entries. Current installed-package consumer: NOT RUN.
 
 ## Findings
 
@@ -19,6 +19,11 @@ function bodies; the changes rename public identifiers and reorganize headers
 and source files. No production algorithm defect was reproduced during this
 productization pass. This is not a full independent mathematical audit of all
 30 operations.
+
+Five directly tested operations now use final API names: bit transition,
+Hamming similarity, and PRBS7/15/31 steps. Their production expressions did
+not change. CMake adapts preserved oracle snapshots to the current symbols so
+the archived implementations and tests remain usable without editing them.
 
 Six APIs that lacked located direct calls in the earlier maintained-test scan
 now have direct tests: four in `tests/bitvanta_missing_apis.c`, plus

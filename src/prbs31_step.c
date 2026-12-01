@@ -1,7 +1,7 @@
 #include <bitvanta/prbs31_step.h>
 #include <stddef.h>
 
-bool bitvanta_experiment_prbs31_step(uint32_t *state, uint8_t *output_bit)
+bool bitvanta_prbs31_step(uint32_t *state, uint8_t *output_bit)
 {
     uint32_t current;
     uint8_t feedback;

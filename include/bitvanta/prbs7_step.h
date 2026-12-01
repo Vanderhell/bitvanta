@@ -10,7 +10,7 @@ extern "C" {
 /* PRBS7 Fibonacci LFSR x^7+x^6+1; output old state bit 6, shift left.
  * State must be nonzero and fit 7 bits; invalid calls preserve both bytes.
  */
-bool bitvanta_experiment_prbs7_step(uint8_t *state, uint8_t *output_bit);
+bool bitvanta_prbs7_step(uint8_t *state, uint8_t *output_bit);
 
 #ifdef __cplusplus
 }

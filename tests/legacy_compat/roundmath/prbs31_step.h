@@ -2,6 +2,6 @@
 #define BITVANTA_LEGACY_ROUNDMATH_PRBS31_STEP_H
 
 #include <bitvanta/prbs31_step.h>
-#define pc_experiment_prbs31_step bitvanta_experiment_prbs31_step
+#define pc_experiment_prbs31_step bitvanta_prbs31_step
 
 #endif /* BITVANTA_LEGACY_ROUNDMATH_PRBS31_STEP_H */

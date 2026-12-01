@@ -1,7 +1,7 @@
 #include <bitvanta/prbs15_step.h>
 #include <stddef.h>
 
-bool bitvanta_experiment_prbs15_step(uint16_t *state, uint8_t *output_bit)
+bool bitvanta_prbs15_step(uint16_t *state, uint8_t *output_bit)
 {
     uint16_t current;
     uint8_t feedback;

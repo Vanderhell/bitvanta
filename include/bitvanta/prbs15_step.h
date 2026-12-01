@@ -10,7 +10,7 @@ extern "C" {
 /* PRBS15 Fibonacci LFSR x^15+x^14+1; output old state bit 14, shift left.
  * State must be nonzero and fit 15 bits; writable objects must not overlap.
  */
-bool bitvanta_experiment_prbs15_step(uint16_t *state, uint8_t *output_bit);
+bool bitvanta_prbs15_step(uint16_t *state, uint8_t *output_bit);
 
 #ifdef __cplusplus
 }
