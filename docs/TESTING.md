@@ -22,6 +22,8 @@ Nibble sum, byte sum, and byte XOR tests remain active in Release and compare 10
 
 PRBS7, PRBS15, and PRBS31 tests no longer rely on `assert`; each executes one million steps while checking every emitted bit and state against a test-local LFSR recurrence, verifies the documented cycle return for PRBS7/15 and the expected million-step state for PRBS31, and checks invalid zero/out-of-width states and null pointers.
 
+Compare-swap now retains its 65,536 ordered byte-pair cases and 200,000 seeded full-width pairs with active Release checks. Bit-reversal index retains exhaustive round trips for widths 0–16 and explicit width-32, invalid-width, range, and output-preservation boundaries with active checks.
+
 After these test updates, the current GCC 16.1.0 strict standard configuration (`BITVANTA_BUILD_ARCHIVED_MODULE_TESTS=OFF`) passed **59/59 CTest** entries in Debug and Release. The previously recorded GCC/Clang/MSVC 87-test matrix belongs to an earlier configuration and has not been rerun for this update.
 
 ASan and UBSan: NOT RUN. Current ESP32-S3 API validation: HW NOT VERIFIED. Per-function cycles and isolated flash, static RAM, and stack measurements: NOT MEASURED.
