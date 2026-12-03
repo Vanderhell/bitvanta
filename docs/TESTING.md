@@ -16,6 +16,8 @@ GCC 16.1.0, Clang 22.1.7 (Windows GNU target), and MSVC 19.42.34444 each passed 
 
 Bitplane extraction and insertion tests check all 32 plane positions and run 100,000 deterministic 32-word blocks apiece. Their independent references verify selected-bit mapping and preservation of every nonselected bit; invalid plane and pointer cases use explicit checks that stay active in Release.
 
+Block bitwidth checks every single-bit boundary, zero and `UINT32_MAX`, then runs 100,000 deterministic blocks against an independent interval definition: a nonzero maximum has width `w` when `2^(w-1) <= max < 2^w`. Failure cases preserve the prior output.
+
 ASan and UBSan: NOT RUN. Current ESP32-S3 API validation: HW NOT VERIFIED. Per-function cycles and isolated flash, static RAM, and stack measurements: NOT MEASURED.
 
 ## Scope
