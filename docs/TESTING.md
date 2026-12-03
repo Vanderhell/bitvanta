@@ -26,6 +26,8 @@ Compare-swap now retains its 65,536 ordered byte-pair cases and 200,000 seeded f
 
 After these test updates, the current GCC 16.1.0 strict standard configuration (`BITVANTA_BUILD_ARCHIVED_MODULE_TESTS=OFF`) passed **59/59 CTest** entries in Debug and Release. The previously recorded GCC/Clang/MSVC 87-test matrix belongs to an earlier configuration and has not been rerun for this update.
 
+Package consumption: installed the library to a temporary prefix and built and ran a separate strict C99 consumer using `find_package(Bitvanta CONFIG REQUIRED)` and `Bitvanta::Bitvanta` with GCC 16.1.0. Result: PASS. This verifies the installed CMake package on this toolchain, not every platform or library package.
+
 ASan and UBSan: NOT RUN. Current ESP32-S3 API validation: HW NOT VERIFIED. Per-function cycles and isolated flash, static RAM, and stack measurements: NOT MEASURED.
 
 ## Scope
