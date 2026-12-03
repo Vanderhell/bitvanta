@@ -18,6 +18,10 @@ Bitplane extraction and insertion tests check all 32 plane positions and run 100
 
 Block bitwidth checks every single-bit boundary, zero and `UINT32_MAX`, then runs 100,000 deterministic blocks against an independent interval definition: a nonzero maximum has width `w` when `2^(w-1) <= max < 2^w`. Failure cases preserve the prior output.
 
+Nibble sum, byte sum, and byte XOR tests remain active in Release and compare 100,000 seeded 32-bit words each with per-digit reference loops, in addition to every digit position and maximum-value checks. Byte Hamming distance tests remain active in Release and cover all byte pairs, all sequences of lengths 0–4 over a three-value alphabet, and 100,000 seeded pairs of buffers up to 64 bytes; the independent reference counts unequal bytes and checks symmetry and output preservation.
+
+After these test updates, the current GCC 16.1.0 strict standard configuration (`BITVANTA_BUILD_ARCHIVED_MODULE_TESTS=OFF`) passed **59/59 CTest** entries in Debug and Release. The previously recorded GCC/Clang/MSVC 87-test matrix belongs to an earlier configuration and has not been rerun for this update.
+
 ASan and UBSan: NOT RUN. Current ESP32-S3 API validation: HW NOT VERIFIED. Per-function cycles and isolated flash, static RAM, and stack measurements: NOT MEASURED.
 
 ## Scope
