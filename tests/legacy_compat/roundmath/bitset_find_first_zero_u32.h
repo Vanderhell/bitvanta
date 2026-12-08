@@ -1,7 +1,0 @@
-#ifndef BITVANTA_LEGACY_ROUNDMATH_BITSET_FIND_FIRST_ZERO_U32_H
-#define BITVANTA_LEGACY_ROUNDMATH_BITSET_FIND_FIRST_ZERO_U32_H
-
-#include <bitvanta/bitset_find_first_zero_u32.h>
-#define pc_bitset_find_first_zero_u32 bitvanta_bitset_find_first_zero_u32
-
-#endif /* BITVANTA_LEGACY_ROUNDMATH_BITSET_FIND_FIRST_ZERO_U32_H */

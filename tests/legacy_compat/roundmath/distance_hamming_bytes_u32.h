@@ -1,7 +1,0 @@
-#ifndef BITVANTA_LEGACY_ROUNDMATH_DISTANCE_HAMMING_BYTES_U32_H
-#define BITVANTA_LEGACY_ROUNDMATH_DISTANCE_HAMMING_BYTES_U32_H
-
-#include <bitvanta/distance_hamming_bytes_u32.h>
-#define pc_distance_hamming_bytes_u32 bitvanta_distance_hamming_bytes_u32
-
-#endif /* BITVANTA_LEGACY_ROUNDMATH_DISTANCE_HAMMING_BYTES_U32_H */

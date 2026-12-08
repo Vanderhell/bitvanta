@@ -1,7 +1,0 @@
-#ifndef BITVANTA_LEGACY_ROUNDMATH_CDC_GRAY_POINTER_ENCODE_U32_H
-#define BITVANTA_LEGACY_ROUNDMATH_CDC_GRAY_POINTER_ENCODE_U32_H
-
-#include <bitvanta/cdc_gray_pointer_encode_u32.h>
-#define pc_cdc_gray_pointer_encode_u32 bitvanta_cdc_gray_pointer_encode_u32
-
-#endif /* BITVANTA_LEGACY_ROUNDMATH_CDC_GRAY_POINTER_ENCODE_U32_H */

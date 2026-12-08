@@ -1,7 +1,0 @@
-#ifndef BITVANTA_LEGACY_ROUNDMATH_WATCHDOG_TASK_MISSING_MASK_U32_H
-#define BITVANTA_LEGACY_ROUNDMATH_WATCHDOG_TASK_MISSING_MASK_U32_H
-
-#include <bitvanta/watchdog_task_missing_mask_u32.h>
-#define pc_watchdog_task_missing_mask_u32 bitvanta_watchdog_task_missing_mask_u32
-
-#endif /* BITVANTA_LEGACY_ROUNDMATH_WATCHDOG_TASK_MISSING_MASK_U32_H */

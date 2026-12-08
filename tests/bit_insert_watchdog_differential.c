@@ -2,8 +2,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include "bitvanta/bit_insert_u64.h"
-#include "bitvanta/watchdog_task_missing_mask_u32.h"
+#include <bitvanta/bit_insert_u64.h>
+#include <bitvanta/watchdog_task_missing_mask_u32.h>
 
 #define CHECK(condition) do { if (!(condition)) return __LINE__; } while (0)
 
