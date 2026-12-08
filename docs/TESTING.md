@@ -19,3 +19,10 @@ Test cases are maintained in the tests directory. Optional extended or compiler-
 - Direct API call scan: 30/30 public callable functions are called from test source compiled into a CTest-registered executable. This records direct call coverage; it is not branch or exhaustive correctness coverage.
 - Sanitizers: MSYS2 Clang 22.1.7, Debug, `-fsanitize=address,undefined` ? configure, build and all registered CTest tests passed.
 - Host matrix: GCC 16.1.0 and Clang 22.1.8 (Windows GNU target), Debug and Release; MSVC 19.42.34444.0, Debug and Release ? configure, build and CTest passed.
+
+## ESP32-S3 validation (2026-12-08)
+
+- Result: `BITVANTA_HW_ALL_PASS`, 28/28 direct test programs passed on ESP32-S3 rev v0.2 at 240 MHz.
+- Build: ESP-IDF 5.5.1, Xtensa GCC 14.2.0, `-O3`; checks remain active with `-UNDEBUG`.
+- The hardware runner excludes the installed-package consumer example, which is an integration program rather than a test. One exhaustive test's 64 KiB visitation table was moved to static storage after reproducing task-stack exhaustion on target. No production code changed.
+- Full validation firmware image: 204,320 bytes. Per-API cycles and isolated library flash/RAM/stack usage were not measured.

@@ -19,3 +19,4 @@ compile_commands.json
 *.pdb
 *.ilk
 *.log
+tests/hardware_esp32s3/sdkconfig
