@@ -6,8 +6,6 @@
 - `src/`: production implementation units, listed explicitly in CMake.
 - The installed include tree contains only namespaced public headers; pre-release alias-only wrappers were removed.
 - `tests/`: maintained tests and C/C++ header checks.
-- `tests/legacy_compat/`: test-only compatibility headers; not installed.
-- `tests/oracle/legacy_modules/`: preserved source and test snapshots used by
   optional validation configurations; not part of production or installation.
 
 ## CMake use
